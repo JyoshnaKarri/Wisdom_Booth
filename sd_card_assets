@@ -1,0 +1,46 @@
+{
+  "anxious": {
+    "warrior": {
+      "track_id": 101,
+      "source": "Bhagavad Gita 2.47",
+      "quote": "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Focus on this single breath."
+    },
+    "resilient": {
+      "track_id": 102,
+      "source": "Marcus Aurelius — Meditations",
+      "quote": "You have power over your mind—not outside events. Realize this, and you will find strength."
+    },
+    "exile": {
+      "track_id": 103,
+      "source": "Ramayana — Sundara Kanda",
+      "quote": "Even across the vastest ocean, courage and devotion build a bridge where none existed."
+    },
+    "modern_grit": {
+      "track_id": 104,
+      "source": "Dr. A.P.J. Abdul Kalam",
+      "quote": "If you want to shine like a sun, first burn like a sun. This pressure is shaping your strength."
+    }
+  },
+  "sad": {
+    "warrior": {
+      "track_id": 201,
+      "source": "Bhagavad Gita 2.14",
+      "quote": "Distress and happiness come and go like winter and summer seasons. Endure them bravely; they are temporary."
+    },
+    "resilient": {
+      "track_id": 202,
+      "source": "Swami Vivekananda",
+      "quote": "Arise, awake, and stop not till the goal is reached. All power is within you; you can do anything."
+    },
+    "exile": {
+      "track_id": 203,
+      "source": "Ramayana — Ayodhya Kanda",
+      "quote": "Fourteen years of exile could not dim inner peace. Storms pass, and your dawn will return."
+    },
+    "modern_grit": {
+      "track_id": 204,
+      "source": "Dr. A.P.J. Abdul Kalam",
+      "quote": "Man needs difficulties in life because they are necessary to enjoy success."
+    }
+  }
+}
