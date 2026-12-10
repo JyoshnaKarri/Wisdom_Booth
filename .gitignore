@@ -1,0 +1,22 @@
+# Arduino & PlatformIO Build Files
+*.hex
+*.bin
+*.elf
+build/
+.pio/
+
+# KiCad Temporary & Backup Files
+*-backups/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-save.pro
+*-save.kicad_pcb
+*-save.kicad_sch
+fp-info-cache
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
