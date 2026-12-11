@@ -1,0 +1,57 @@
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+    document.getElementById(`step${stepNum}`).classList.add('active');
+  }
+
+  function selectEmotion(emotion) {
+    currentEmotion = emotion;
+    showStep(2);
+  }
+
+  function selectSource(sourceType) {
+    let sourceTag = "";
+    let sanskritText = "";
+    let meaningText = "";
+
+    if (sourceType === "gita" || sourceType === "random700") {
+      let pool = gita700;
+      if (sourceType === "gita" && GITA_CHAPTERS[currentEmotion]) {
+        const allowedChapters = GITA_CHAPTERS[currentEmotion];
+        const filtered = gita700.filter(v => allowedChapters.includes(v.chapter));
+        if (filtered.length) pool = filtered;
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      sourceTag = `Bhagavad Gita • Chapter ${chosen.chapter}, Verse ${chosen.verse}`;
+      sanskritText = chosen.sanskrit;
+      meaningText = chosen.meaning;
+    } else if (sourceType === "bible") {
+      const verses = BIBLE_DB[currentEmotion] || BIBLE_DB.lost;
+      const chosen = verses[Math.floor(Math.random() * verses.length)];
+      sourceTag = `Holy Bible • ${chosen.ref}`;
+      sanskritText = "";
+      meaningText = chosen.text;
+    }
+
+    document.getElementById("resSource").textContent = sourceTag;
+    document.getElementById("resSanskrit").textContent = sanskritText;
+    document.getElementById("resMeaning").textContent = meaningText;
+    currentSpokenText = `${sourceTag}. ${meaningText}`;
+    showStep(3);
+  }
+
+  function speakWisdom() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(currentSpokenText);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function resetBooth() {
+    currentEmotion = "";
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    showStep(1);
+  }
+
+  initDatabase();
+  </script>
+</body>
+</html>
