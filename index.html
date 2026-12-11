@@ -1,158 +1,43 @@
-import json
-import random
-import urllib.request
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wisdom Booth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg" class="plain"></div>
+  <div id="sym"></div>
 
-# 1. Curated Wisdom Database (Works 100% even if the online compiler blocks external URLs)
-WISDOM_DB = {
-    "bible": {
-        "anxious": [
-            ("Philippians 4:6-7", "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God will guard your hearts and minds."),
-            ("Matthew 6:34", "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own.")
-        ],
-        "sad": [
-            ("Psalm 34:18", "The Lord is close to the brokenhearted and saves those who are crushed in spirit."),
-            ("Matthew 5:4", "Blessed are those who mourn, for they will be comforted.")
-        ],
-        "overwhelmed": [
-            ("Matthew 11:28", "Come to me, all you who are weary and burdened, and I will give you rest."),
-            ("Psalm 46:10", "Be still, and know that I am God.")
-        ],
-        "angry": [
-            ("James 1:19-20", "Everyone should be quick to listen, slow to speak and slow to become angry, because human anger does not produce the righteousness that God desires."),
-            ("Proverbs 15:1", "A gentle answer turns away wrath, but a harsh word stirs up anger.")
-        ],
-        "lost": [
-            ("Proverbs 3:5-6", "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."),
-            ("Psalm 23:1-3", "The Lord is my shepherd, I lack nothing. He guides me along the right paths for his name's sake.")
-        ]
-    },
-    "resilient": {
-        "anxious": [("Marcus Aurelius — Meditations", "You have power over your mind—not outside events. Realize this, and you will find strength.")],
-        "sad": [("Swami Vivekananda", "Arise, awake, and stop not till the goal is reached. All power is within you; you can do anything.")],
-        "overwhelmed": [("Seneca", "We suffer more often in imagination than in reality. Set down the weight of tomorrow and handle only today.")],
-        "angry": [("Epictetus", "It is not events that upset us, but our judgments about them. Cool the spark before it becomes a fire.")],
-        "lost": [("Swami Vivekananda", "Take up one idea. Make that one idea your life—think of it, dream of it, live on that idea.")]
-    },
-    "exile": {
-        "anxious": [("Ramayana — Sundara Kanda", "Even across the vastest ocean, courage and devotion build a bridge where none existed.")],
-        "sad": [("Ramayana — Ayodhya Kanda", "Fourteen years of exile could not dim inner peace. Nights are long, but dawn never fails to return.")],
-        "overwhelmed": [("Ramayana — Aranya Kanda", "When the forest grows dense and confusing, take one small, righteous step forward at a time.")],
-        "angry": [("Ramayana — Yuddha Kanda", "True strength is never blind rage; it is calm restraint guided by clarity and Dharma.")],
-        "lost": [("Ramayana — Kishkindha Kanda", "Even when the path disappears in the storm, your inner compass of integrity will always guide you home.")]
-    },
-    "modern_grit": {
-        "anxious": [("Dr. A.P.J. Abdul Kalam", "You cannot change your future, but you can change your habits, and surely your habits will change your future.")],
-        "sad": [("Dr. A.P.J. Abdul Kalam", "Man needs difficulties in life because they are necessary to enjoy the true value of success.")],
-        "overwhelmed": [("Dr. A.P.J. Abdul Kalam", "Look at the sky. We are not alone. The whole universe is friendly to those who dream and work.")],
-        "angry": [("Dr. A.P.J. Abdul Kalam", "Excellence is a continuous process and not an accident. Channel your fire into building, not burning.")],
-        "lost": [("Dr. A.P.J. Abdul Kalam", "If you fail, never give up because F.A.I.L. means First Attempt In Learning.")]
-    }
-}
+  <main class="booth">
+    <h1>☎ WISDOM BOOTH</h1>
+    <p class="tag">Sometimes a heart doesn’t need an answer — just a voice that listens.</p>
 
-# Fallback Gita Verses (Used if compiler sandbox disables outbound internet)
-FALLBACK_GITA = [
-    {"chapter": 2, "verse": 47, "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन |", "meaning": "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action."},
-    {"chapter": 2, "verse": 14, "sanskrit": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः |", "meaning": "Distress and happiness come and go like winter and summer seasons. Endure them bravely."},
-    {"chapter": 18, "verse": 66, "sanskrit": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज |", "meaning": "Release the burden of trying to control every outcome. Take shelter in steady, sincere effort and do not fear."},
-    {"chapter": 2, "verse": 63, "sanskrit": "क्रोधाद्भवति सम्मोहः सम्मोहात्स्मृतिविभ्रमः |", "meaning": "From anger comes clouding of judgment, and from confusion comes loss of clarity. Pause and reclaim command of your mind."},
-    {"chapter": 6, "verse": 5, "sanskrit": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत् |", "meaning": "Elevate yourself through the power of your own mind, and do not degrade yourself."}
-]
+    <section class="step on" id="s1">
+      <p>Choose a source of wisdom</p>
+      <div class="grid" id="srcs"></div>
+    </section>
 
-GITA_CHAPTER_MAP = {
-    "anxious":,
-    "sad":,
-    "overwhelmed":,
-    "angry":,
-    "lost": [4, 6]
-}
+    <section class="step" id="s2">
+      <p>Pick up the receiver and tell me how you feel.</p>
+      <button id="mic">🎙 Speak</button>
+      <textarea id="txt" placeholder="…or type what is on your heart"></textarea>
+      <button id="go">Listen to me</button>
+      <button id="back">← Back</button>
+    </section>
 
-def load_all_700_gita():
-    print("Connecting to Wisdom Database...")
-    try:
-        v_url = "https://githubusercontent.com"
-        t_url = "https://githubusercontent.com"
-        verses = json.loads(urllib.request.urlopen(v_url, timeout=4).read().decode("utf-8"))
-        trans = json.loads(urllib.request.urlopen(t_url, timeout=4).read().decode("utf-8"))
+    <section class="step" id="s3">
+      <div class="screen" id="out"></div>
+      <button id="more">🔄 Another verse</button>
+      <button id="say">🔊 Read aloud</button>
+      <button id="again">Start again</button>
+    </section>
 
-        eng_map = {}
-        for t in trans:
-            if t.get("lang") == "english" and t.get("verse_id") not in eng_map:
-                eng_map[t["verse_id"]] = t["description"].strip()
+    <p class="note">A quiet space to pause and reflect — not a replacement for human support.</p>
+  </main>
 
-        full_gita = [
-            {
-                "chapter": v["chapter_number"],
-                "verse": v["verse_number"],
-                "sanskrit": v["text"].strip(),
-                "meaning": eng_map.get(v["id"], "Translation unavailable.")
-            }
-            for v in verses
-        ]
-        print(f"[ONLINE] Loaded all {len(full_gita)} Bhagavad Gita shlokas + Bible & Philosophy modules!\n")
-        return full_gita
-    except Exception:
-        print("[SANDBOX MODE] Outbound internet restricted by compiler; loaded core offline verses.\n")
-        return FALLBACK_GITA
-
-def run_wisdom_booth():
-    gita_verses = load_all_700_gita()
-
-    emotions = {"1": "anxious", "2": "sad", "3": "overwhelmed", "4": "angry", "5": "lost"}
-    sources = {
-        "1": ("gita", "The Warrior (Bhagavad Gita)"),
-        "2": ("bible", "The Shepherd (Holy Bible)"),
-        "3": ("resilient", "The Resilient (Stoics & Vivekananda)"),
-        "4": ("exile", "The Exile (Ramayana)"),
-        "5": ("modern_grit", "Modern Grit (Dr. A.P.J. Abdul Kalam)"),
-        "6": ("random700", "Any Random Shloka from all 700 Gita Verses")
-    }
-
-    print("==========================================================")
-    print("🏛️  WELCOME TO WISDOM BOOTH (ONLINE CONSOLE EDITION)")
-    print("==========================================================")
-
-    while True:
-        print("\nSTEP 1: How are you feeling right now?")
-        print("  [1] Anxious   [2] Sad   [3] Overwhelmed   [4] Angry   [5] Lost   [Q] Quit")
-        e_choice = input("Enter choice: ").strip().lower()
-
-        if e_choice == "q":
-            print("\nTake care. Remember: you are never alone. Exiting Wisdom Booth.")
-            break
-        if e_choice not in emotions:
-            print("Invalid input. Please enter 1-5 or Q.")
-            continue
-
-        emotion = emotions[e_choice]
-
-        print(f"\nSTEP 2: Choose your Inner Boost for '{emotion.upper()}':")
-        for k, (_, label) in sources.items():
-            print(f"  [{k}] {label}")
-        s_choice = input("Enter choice (1-6): ").strip()
-
-        if s_choice not in sources:
-            print("Invalid input. Please enter 1-6.")
-            continue
-
-        source_key, _ = sources[s_choice]
-
-        print("\n----------------------------------------------------------")
-        if source_key in ("gita", "random700"):
-            pool = gita_verses
-            if source_key == "gita":
-                allowed_ch = GITA_CHAPTER_MAP[emotion]
-                filtered = [v for v in gita_verses if v["chapter"] in allowed_ch]
-                if filtered:
-                    pool = filtered
-            chosen = random.choice(pool)
-            print(f"SOURCE: Bhagavad Gita • Chapter {chosen['chapter']}, Verse {chosen['verse']}")
-            print(f"\n{chosen['sanskrit']}\n")
-            print(f"MEANING: {chosen['meaning']}")
-        else:
-            ref, quote = random.choice(WISDOM_DB[source_key][emotion])
-            print(f"SOURCE: {ref}\n")
-            print(f"\"{quote}\"")
-        print("----------------------------------------------------------")
-
-if __name__ == "__main__":
-    run_wisdom_booth()
+  <script src="verses.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
