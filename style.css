@@ -1,0 +1,37 @@
+:root { color-scheme: dark; --gold:#e0b45c; --text:#f6eee0; --muted:#b5a690; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; }
+body { font-family:Georgia,"Times New Roman",serif; color:var(--text); background:#14110f;
+       display:flex; align-items:center; justify-content:center; padding:16px; overflow-x:hidden; }
+
+#bg { position:fixed; inset:0; z-index:-2; background:radial-gradient(circle at top,#2b221b,#14110f); }
+#bg::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,.45); transition:opacity 1.5s; }
+#bg.plain::after { opacity:0; }
+#sym { position:fixed; inset:0; z-index:-1; display:flex; align-items:center; justify-content:center;
+       font-size:min(60vw,60vh); opacity:0; transition:opacity 1.5s; pointer-events:none; }
+#sym.on { opacity:.12; }
+
+.booth { width:100%; max-width:500px; background:rgba(28,22,17,.82); backdrop-filter:blur(6px);
+         border:2px solid var(--gold); border-radius:20px 20px 8px 8px; padding:26px 22px; text-align:center;
+         box-shadow:0 0 40px rgba(224,180,92,.18); }
+h1 { margin:0 0 4px; color:var(--gold); letter-spacing:2px; font-size:1.6rem; }
+.tag { color:var(--muted); font-style:italic; margin:0 0 20px; font-size:.95rem; }
+
+.step { display:none; }
+.step.on { display:block; }
+
+button { font:inherit; cursor:pointer; border:1px solid var(--gold); background:transparent; color:var(--gold);
+         padding:10px 16px; border-radius:10px; margin:5px; transition:.2s; }
+button:hover { background:var(--gold); color:#14110f; }
+.grid button { min-width:46%; }
+
+textarea { width:100%; min-height:100px; background:rgba(0,0,0,.4); color:var(--text);
+           border:1px solid var(--muted); border-radius:10px; padding:12px; font:inherit; resize:vertical; margin:12px 0; }
+
+.screen { padding:26px 14px; margin:10px 0; animation:fade 2s ease; }
+.verse { font-size:1.3rem; line-height:1.6; text-shadow:0 2px 10px #000; }
+.ref { color:var(--gold); margin-top:12px; text-shadow:0 2px 8px #000; }
+.care .ref { color:#f0a8a8; }
+.note { color:var(--muted); font-size:.78rem; margin-top:16px; }
+
+@keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
